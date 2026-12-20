@@ -60,7 +60,7 @@ async function readPDF(file){
     const category=ln.items.filter(i=>i.x>=290&&i.x<325).map(i=>i.str).join(' ').trim();
     const vereniging=ln.items.filter(i=>i.x>=325&&i.x<400).map(i=>i.str).join(' ').trim();
     const times=extractTimes(ln.items.filter(i=>i.x>=400).map(i=>i.str).join(' '));
-    if(bibItem&&name&&/^[DH]P[A-F]$/i.test(category)){
+    if(bibItem && name && category){
      all.push({event,eventIndex,page:p,y:ln.y,lane:laneItem.str.toLowerCase(),bib:bibItem.str,name,category,club:vereniging,pr:times[0]||'',st:times[1]||'',time:times[2]||'',heat:null});
     }
    }
